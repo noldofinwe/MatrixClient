@@ -43,10 +43,13 @@ public partial class RoomViewModel : ObservableRecipient
   {
     var pubSubManager = new PubSubManager(_client);
     var bundles = await pubSubManager.GetBundleAsync(RoomId, _omemoClient.DeviceId);
-    foreach (var bundle in bundles)
+    if (bundles != null)
     {
-      _omemoClient.CreateSession(RoomId, bundle);
+      foreach (var bundle in bundles)
+      {
+        _omemoClient.CreateSession(RoomId, bundle);
 
+      }
     }
   }
 

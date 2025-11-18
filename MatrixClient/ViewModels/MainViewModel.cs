@@ -55,8 +55,8 @@ public partial class MainViewModel : ViewModelBase
             }
         )
         {
-            Jid = "test@bobbin.synology.me",
-            Password = "tesT923@45" //  Jid = "test@bobbin.synology.me",
+            Jid = "",
+            Password = "" //  Jid = "test@bobbin.synology.me",
             //  Password = "tesT923@45"
         };
         _client.StateChanged.Subscribe(v => { Debug.WriteLine($"State changed: {v}"); });
