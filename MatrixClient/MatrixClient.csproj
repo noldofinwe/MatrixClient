@@ -11,6 +11,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <AvaloniaXaml Remove="Styles\ButtonStyles.axaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Styles\ButtonStyles.axaml" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia" Version="11.3.3" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.3" />
     <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.3" />
@@ -20,6 +28,7 @@
     <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
     <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="Avalonia.Diagnostics" Version="11.3.3" />
     <PackageReference Include="Matrix.Sdk" Version="1.0.9" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
   </ItemGroup>
 
   <ItemGroup>
@@ -32,8 +41,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="SkiaSharp">
-      <HintPath>..\..\..\.nuget\packages\skiasharp\2.88.8\lib\net6.0\SkiaSharp.dll</HintPath>
-    </Reference>
+    <Compile Update="Views\Rooms\ChatControls\YesNoOracleControl.axaml.cs">
+      <DependentUpon>YesNoOracleControl.axaml</DependentUpon>
+    </Compile>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Assets\Data\Oracles\" />
+  </ItemGroup>
+
 </Project>

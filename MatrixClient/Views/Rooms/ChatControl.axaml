@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="using:MatrixClient.Views.Rooms.ChatControls"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewmodels="using:MatrixClient.ViewModels"
+			 x:DataType="viewmodels:RoomViewModel"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:Class="MatrixClient.Views.Rooms.ChatControl">
+	
+	
+	
+	<Grid RowDefinitions="*" ColumnDefinitions="*">
+				
+    <TabControl>
+        <TabControl.Styles>
+            <Style Selector="TabControl">
+                <Setter Property="Background" Value="#2B2B2B"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+            </Style>
+            <Style Selector="TabItem">
+                <Setter Property="Padding" Value="8"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Foreground" Value="White"/>
+              <!--  <Setter Property="Template">
+                    <ControlTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <ContentPresenter/>
+                        </StackPanel>
+                    </ControlTemplate>
+                </Setter>-->
+            </Style>
+        </TabControl.Styles>
+
+        <!-- Chat Tab -->
+        <TabItem ToolTip.Tip="Chat">
+            <TabItem.Header>
+                <PathIcon Data="M10,20 L20,10 L30,20"   Foreground="White"/>
+            </TabItem.Header>
+            <Grid ColumnDefinitions="*, Auto">
+            <TextBox  Text="{Binding MessageToSend}"></TextBox>
+		<Button  Grid.Column="1" Content="Send" Command="{Binding SendMessage}"/>
+            </Grid>
+        </TabItem>
+
+        <!-- Thread Management Tab -->
+        <TabItem ToolTip.Tip="Threads">
+            <TabItem.Header>
+                <PathIcon Data="M5,5 L25,5 L25,25 L5,25 Z" Foreground="White"/>
+            </TabItem.Header>
+            <!--<local:ThreadManagementControl/>-->
+        </TabItem>
+
+        <!-- Yes/No Oracle Tab -->
+        <TabItem ToolTip.Tip="Yes/No Oracle">
+            <TabItem.Header>
+                <PathIcon Data="M12,2 L2,22 L22,22 Z" Foreground="White"/>
+            </TabItem.Header>
+            <local:YesNoOracleControl/>
+        </TabItem>
+
+        <!-- Description Oracle Tab -->
+        <TabItem ToolTip.Tip="Description Oracle">
+            <TabItem.Header>
+                <PathIcon Data="M2,2 L22,2 L22,22 L2,22 Z" Foreground="White"/>
+            </TabItem.Header>
+            <!--<local:DescriptionOracleControl/>-->
+        </TabItem>
+    </TabControl>
+
+		
+	</Grid>
+</UserControl>
