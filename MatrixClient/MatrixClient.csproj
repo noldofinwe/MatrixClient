@@ -46,8 +46,4 @@
     </Compile>
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Assets\Data\Oracles\" />
-  </ItemGroup>
-
 </Project>

@@ -65,7 +65,7 @@
             <TabItem.Header>
                 <PathIcon Data="M2,2 L22,2 L22,22 L2,22 Z" Foreground="White"/>
             </TabItem.Header>
-            <!--<local:DescriptionOracleControl/>-->
+            <local:DescriptionOracleControl/>
         </TabItem>
     </TabControl>
 

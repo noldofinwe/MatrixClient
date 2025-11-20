@@ -5,6 +5,8 @@ using System.Threading.Tasks;
 using Avalonia.Media.Imaging;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MatricClient;
+using MatrixClient.Models;
 using MatrixClient.Services;
 using MatrixClient.Services.Omemo;
 using MatrixClient.ViewModels.Room;
@@ -18,16 +20,16 @@ namespace MatrixClient.ViewModels;
 public partial class RoomViewModel : ObservableRecipient
 {
   private MamService _mamService = new();
-  public RoomViewModel(RosterItem key, XmppClient client, OmemoClient omemoClient)
+
+  public RoomViewModel(RosterItem key, XmppClient client, OmemoClient omemoClient) : this(key.Jid, client, omemoClient)
   {
     _mamService = new MamService();
-    _client = client;
     InvitedRoom = false;
-    RoomId = key.Jid;
-    RoomName = key.Name ?? key.Jid.Bare.ToString();
+
     FriendlyName = key.Jid.Local;
     Avatar = AvatarService.GetOrCreateAvatar(key.Jid.Bare);
-    _omemoClient = omemoClient;
+
+
   }
 
   public RoomViewModel(Jid jid, XmppClient client, OmemoClient omemoClient)
@@ -37,6 +39,12 @@ public partial class RoomViewModel : ObservableRecipient
     InvitedRoom = true;
     _client = client;
     _omemoClient = omemoClient;
+
+    var oracles = MythrasGlobals.Library.GetOracles();
+    foreach (var oracle in oracles)
+    {
+      Oracles.Add(oracle);
+    }
   }
 
   public async Task SetupOmemoSession()
@@ -59,12 +67,12 @@ public partial class RoomViewModel : ObservableRecipient
 
     if (result.IsSuccess)
     {
-      foreach(var forwarded in result.Messages)
+      foreach (var forwarded in result.Messages)
       {
-        if(forwarded.Message.From.Bare == _client.Jid.Bare)
+        if (forwarded.Message.From.Bare == _client.Jid.Bare)
         {
           _omemoClient.HandleMessage((forwarded.Message));
-          
+
           var messageViewModel = new OwnMessageViewModel
           {
             Message = forwarded.Message.Body,
@@ -83,12 +91,12 @@ public partial class RoomViewModel : ObservableRecipient
             Message = forwarded.Message.Body,
             Sender = forwarded.Message.From.Local,
             Time = forwarded.Delay?.Stamp.ToString("HH:mm") ?? string.Empty,
-             Timestamp = forwarded.Delay?.Stamp
+            Timestamp = forwarded.Delay?.Stamp
           };
           AddRoomMessage(messageViewModel);
         }
 
-      
+
       }
     }
 
@@ -120,6 +128,9 @@ public partial class RoomViewModel : ObservableRecipient
 
   [ObservableProperty]
   private Bitmap _avatar;
+
+  [ObservableProperty]
+  private ObservableCollection<Oracle> _oracles = [];
 
   [ObservableProperty]
   private ObservableCollection<BaseRoomItemViewModel> _roomMessages = new();
@@ -155,7 +166,7 @@ public partial class RoomViewModel : ObservableRecipient
   {
 
     Activity = el.Chatstate.ToString();
-    
+
     if (string.IsNullOrWhiteSpace(el.Body)) return;
 
 
@@ -171,11 +182,11 @@ public partial class RoomViewModel : ObservableRecipient
 
   public void AddRoomMessage(BaseRoomItemViewModel message)
   {
-     var lastMessage = RoomMessages.LastOrDefault();
-    if(lastMessage != null && lastMessage.Timestamp.HasValue && message.Timestamp != null)
+    var lastMessage = RoomMessages.LastOrDefault();
+    if (lastMessage != null && lastMessage.Timestamp.HasValue && message.Timestamp != null)
     {
 
-      if(lastMessage.Timestamp.Value.Day != message.Timestamp.Value.Day)
+      if (lastMessage.Timestamp.Value.Day != message.Timestamp.Value.Day)
       {
         RoomMessages.Add(new DateViewModel
         {
@@ -183,7 +194,7 @@ public partial class RoomViewModel : ObservableRecipient
         });
       }
     }
-    if(lastMessage == null && message.Timestamp != null)
+    if (lastMessage == null && message.Timestamp != null)
     {
       RoomMessages.Add(new DateViewModel
       {

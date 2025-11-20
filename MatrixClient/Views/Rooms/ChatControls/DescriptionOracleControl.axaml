@@ -1,61 +1,65 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="MatrixClient.DescriptionOracleControl">
-  
-<StackPanel Spacing="16">
-        <!-- Header -->
-        <TextBlock Text="Oracle Generator"
-                   FontSize="20"
-                   FontWeight="Bold"
-                   Foreground="White"
-                   HorizontalAlignment="Center"/>
+			 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+			 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+			 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:viewmodels="using:MatrixClient.ViewModels"
+			 mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 x:DataType="viewmodels:RoomViewModel"
 
-        <!-- Table Selector -->
-        <ComboBox Items="{Binding OracleTables}"
-                  SelectedItem="{Binding SelectedTable}"
-                  Watermark="Choose a table..."
-                  Background="#2B2B2B"
-                  Foreground="White"
-                  BorderBrush="#444"
-                  HorizontalAlignment="Stretch"/>
+			 x:Class="MatrixClient.Views.Rooms.ChatControls.DescriptionOracleControl">
 
-        <!-- Generate Button -->
-        <Button Content="🎲 Generate"
-                Command="{Binding GenerateCommand}"
-                Background="#0078D7"
-                Foreground="White"
-                FontSize="16"
-                Padding="12"
-                HorizontalAlignment="Stretch"/>
+	<StackPanel Spacing="16">
+		<!-- Header -->
+		<TextBlock Text="Oracle Generator"
+				   FontSize="20"
+				   FontWeight="Bold"
+				   Foreground="White"
+				   HorizontalAlignment="Center"/>
 
-        <!-- Result Card -->
-        <Border Background="#2B2B2B"
-                CornerRadius="8"
-                Padding="12"
-                HorizontalAlignment="Stretch">
-            <StackPanel>
-                <TextBlock Text="Result:"
-                           FontWeight="Bold"
-                           Foreground="#AAA"/>
-                <TextBlock Text="{Binding OracleResult}"
-                           FontSize="18"
-                           FontWeight="SemiBold"
-                           Foreground="White"
-                           TextWrapping="Wrap"/>
-            </StackPanel>
-        </Border>
+		<!-- Table Selector -->
+		<ComboBox SelectedIndex="0" Margin="10"
+						Width="100" MaxDropDownHeight="300" ItemsSource="{Binding Oracles}" >
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}" />
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+		
+		<!--   --><!-- Generate Button --><!--
+		<Button Content="🎲 Generate"
+		Command="{Binding GenerateCommand}"
+		Background="#0078D7"
+		Foreground="White"
+		FontSize="16"
+		Padding="12"
+		HorizontalAlignment="Stretch"/>
 
-        <!-- Send Button -->
-        <Button Content="📤 Send to Chat"
-                Command="{Binding SendToChatCommand}"
-                Background="#28A745"
-                Foreground="White"
-                FontSize="16"
-                Padding="12"
-                HorizontalAlignment="Stretch"/>
-    </StackPanel>
+		--><!-- Result Card --><!--
+		<Border Background="#2B2B2B"
+		CornerRadius="8"
+		Padding="12"
+		HorizontalAlignment="Stretch">
+		<StackPanel>
+		<TextBlock Text="Result:"
+		FontWeight="Bold"
+		Foreground="#AAA"/>
+		<TextBlock Text="{Binding OracleResult}"
+		FontSize="18"
+		FontWeight="SemiBold"
+		Foreground="White"
+		TextWrapping="Wrap"/>
+		</StackPanel>
+		</Border>
+
+		--><!-- Send Button --><!--
+		<Button Content="📤 Send to Chat"
+		Command="{Binding SendToChatCommand}"
+		Background="#28A745"
+		Foreground="White"
+		FontSize="16"
+		Padding="12"
+		HorizontalAlignment="Stretch"/>-->
+	</StackPanel>
 
 </UserControl>

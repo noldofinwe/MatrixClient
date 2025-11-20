@@ -1,13 +1,11 @@
-using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
-namespace MatrixClient;
+namespace MatrixClient.Views.Rooms.ChatControls;
 
 public partial class DescriptionOracleControl : UserControl
 {
-    public DescriptionOracleControl()
-    {
-        InitializeComponent();
-    }
+  public DescriptionOracleControl()
+  {
+    InitializeComponent();
+  }
 }

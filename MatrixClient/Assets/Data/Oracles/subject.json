@@ -1,0 +1,13 @@
+{
+  "Name": "Action",
+  "Options": [
+    "Attack",
+    "Defend",
+    "Negotiate",
+    "Explore",
+    "Create",
+    "Destroy",
+    "Move",
+    "Communicate"
+  ]
+}
